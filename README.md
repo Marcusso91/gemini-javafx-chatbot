@@ -6,11 +6,11 @@ A Java 17 desktop application for chatting with Google Gemini, continuing saved 
 
 ## Demo
 
-[Watch the 39-second MP4](docs/demo/gemini-javafx-demo.mp4)
+[Watch the 42-second MP4](docs/demo/gemini-javafx-demo.mp4)
 
 ![JavaFX demo showing a mocked response as it streams](docs/demo/gemini-javafx-preview.gif)
 
-The recording uses the running JavaFX application with its original Hungarian interface and English captions. Chat replies are scripted demo data and the reopened conversations are samples. The image segment shows the prompt editor. Live chat and image generation use a Gemini-enabled Google project and a locally configured API key.
+The recording uses the running JavaFX application with its original Hungarian interface and English captions. Chat replies are scripted demo data and the reopened conversations are samples. The image segment shows the matching prompt and a generated fantasy castle sample inside the JavaFX preview. A temporary demo fixture supplied the result in place of a live Gemini response. Live chat and image generation use a Gemini-enabled Google project and a locally configured API key.
 
 ## Screenshots
 
@@ -22,9 +22,9 @@ The recording uses the running JavaFX application with its original Hungarian in
 | --- | --- |
 | [![Mocked reply streaming into the actual chat](docs/screenshots/streaming.png)](docs/screenshots/streaming.png) | [![Formatted sample reply with a Java code block](docs/screenshots/markdown.png)](docs/screenshots/markdown.png) |
 
-| Saved conversations | Image generation interface |
+| Saved conversations | Image generator with a demo result |
 | --- | --- |
-| [![Sample JUnit chat reopened from local history](docs/screenshots/history.png)](docs/screenshots/history.png) | [![Image generator with a sample prompt entered](docs/screenshots/image-interface.png)](docs/screenshots/image-interface.png) |
+| [![Sample JUnit chat reopened from local history](docs/screenshots/history.png)](docs/screenshots/history.png) | [![Actual JavaFX image preview showing a generated castle sample loaded by a demo fixture](docs/screenshots/image-interface.png)](docs/screenshots/image-interface.png) |
 
 ## Features
 
