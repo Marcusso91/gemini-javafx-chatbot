@@ -1,6 +1,30 @@
 # Gemini JavaFX Chatbot
 
+[![Maven CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml/badge.svg?branch=portfolio-showcase)](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml?query=branch%3Aportfolio-showcase)
+
 A Java 17 desktop application for chatting with Google Gemini, continuing saved conversations, and generating images. The JavaFX interface displays streamed chat responses with Markdown formatting and supports light and dark themes.
+
+## Demo
+
+[Watch the 39-second MP4](docs/demo/gemini-javafx-demo.mp4)
+
+![JavaFX demo showing a mocked response as it streams](docs/demo/gemini-javafx-preview.gif)
+
+The recording uses the running JavaFX application with its original Hungarian interface and English captions. Chat replies are scripted demo data and the reopened conversations are samples. The image segment shows the prompt editor. Live chat and image generation use a Gemini-enabled Google project and a locally configured API key.
+
+## Screenshots
+
+| Dark mode | Light mode |
+| --- | --- |
+| [![Dark mode with a sample chat](docs/screenshots/dark-mode.png)](docs/screenshots/dark-mode.png) | [![Light mode with a sample chat](docs/screenshots/light-mode.png)](docs/screenshots/light-mode.png) |
+
+| Streaming response | Markdown and Java code |
+| --- | --- |
+| [![Mocked reply streaming into the actual chat](docs/screenshots/streaming.png)](docs/screenshots/streaming.png) | [![Formatted sample reply with a Java code block](docs/screenshots/markdown.png)](docs/screenshots/markdown.png) |
+
+| Saved conversations | Image generation interface |
+| --- | --- |
+| [![Sample JUnit chat reopened from local history](docs/screenshots/history.png)](docs/screenshots/history.png) | [![Image generator with a sample prompt entered](docs/screenshots/image-interface.png)](docs/screenshots/image-interface.png) |
 
 ## Features
 
@@ -51,7 +75,7 @@ mvn clean test
 
 The test suite mocks Gemini API requests. One integration test drives the real SDK's chat and streaming logic with an in-memory server-sent event response. TestFX runs JavaFX checks headlessly on Linux via Monocle. File-based tests use temporary directories.
 
-The verified Java 17 and Linux baseline recorded **105 passed, 0 failed, 0 errors and 0 skipped**. This run verified the mocked integration and the covered UI flows. Live Gemini calls and Windows JavaFX were outside the run.
+The verified Linux and Windows Server 2025 matrix each completed **106 tests with 0 failures, 0 errors and 0 skipped** on Java 17. TestFX exercised the JavaFX UI and the tests used mocked Gemini requests. Live API access and the native PNG save dialog are covered by the manual smoke-test guide. [Verified Windows and Linux CI run](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/runs/48390915919)
 
 | JaCoCo scope | Line coverage | Branch coverage |
 | --- | ---: | ---: |
@@ -61,8 +85,12 @@ The verified Java 17 and Linux baseline recorded **105 passed, 0 failed, 0 error
 
 Surefire results are generated under `target/surefire-reports/`. Open `target/site/jacoco/index.html` for line-level coverage. GitHub Actions runs the same test command on pushes and pull requests, then uploads both output directories as workflow artifacts. The CI job uses no Gemini credentials.
 
-- [Verified test execution and coverage](verification/TEST-REPORT.md)
-- [JaCoCo class counters from the verified run](verification/jacoco.csv)
+| JUnit test results | JaCoCo coverage |
+| --- | --- |
+| [![Windows Surefire XML summary with 106 passed tests](docs/screenshots/junit-results.png)](docs/screenshots/junit-results.png) | [![JaCoCo report rendered from the Windows CI artifact](docs/screenshots/jacoco-coverage.png)](docs/screenshots/jacoco-coverage.png) |
+
+- [Original baseline test report](verification/TEST-REPORT.md)
+- [Original baseline JaCoCo class counters](verification/jacoco.csv)
 - [Project review and development recommendations](PROJECT-REVIEW.md)
 
 ## Known limitations
