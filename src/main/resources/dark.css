@@ -1,0 +1,129 @@
+.root {
+    -fx-background-color: #252525;
+}
+
+.label {
+    -fx-text-fill: #ededed;
+}
+
+.scroll-pane {
+    -fx-background-color: #252525;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #252525;
+}
+
+
+/* TOOLBAR */
+
+.toolbar {
+    -fx-background-color: #303030;
+}
+
+.toolbar-title {
+    -fx-text-fill: #f5f5f5;
+}
+
+.toolbar-button {
+    -fx-background-color: #505050;
+    -fx-text-fill: #f5f5f5;
+}
+
+.toolbar-button:hover {
+    -fx-background-color: #626262;
+}
+
+
+/* INPUT */
+
+.text-field {
+    -fx-background-color: #383838;
+    -fx-text-fill: #f5f5f5;
+    -fx-prompt-text-fill: #aaaaaa;
+}
+
+
+/* KÜLDÉS */
+
+.send-button {
+    -fx-background-color: #2F80ED;
+    -fx-text-fill: white;
+}
+
+.send-button:hover {
+    -fx-background-color: #438FEF;
+}
+
+
+/* PROGRESS */
+
+.progress-bar > .track {
+    -fx-background-color: #444444;
+}
+
+/* SIDE BAR */
+
+.sidebar {
+    -fx-background-color: #202020;
+}
+
+.history-title {
+    -fx-text-fill: #eeeeee;
+}
+
+.history-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #eeeeee;
+}
+
+.history-button:hover {
+    -fx-background-color: #383838;
+}
+
+/* TÖRLÉS GOMB */
+
+.delete-chat-button {
+     -fx-background-color: transparent;
+     -fx-text-fill: #aaaaaa;
+ }
+
+ .delete-chat-button:hover {
+     -fx-background-color: #493333;
+     -fx-text-fill: #ff8888;
+ }
+
+ /* LEGÖRGRTŐ GOMB */
+
+ .scroll-bottom-button {
+     -fx-background-color: #484848;
+     -fx-text-fill: white;
+ }
+
+ .scroll-bottom-button:hover {
+     -fx-background-color: #606060;
+ }
+ /* Oldalsáv menügombjai – sötét mód */
+
+ .sidebar-action-button {
+     -fx-background-color: #353535;
+     -fx-text-fill: #f0f0f0;
+     -fx-background-radius: 10;
+     -fx-padding: 12 15 12 15;
+     -fx-font-size: 14px;
+     -fx-font-weight: bold;
+     -fx-alignment: CENTER_LEFT;
+ }
+
+ /* Egérrel rámutatás */
+
+ .sidebar-action-button:hover {
+     -fx-background-color: #454545;
+ }
+
+ /* Kikapcsolt Képgenerátor gomb */
+
+ .sidebar-action-button:disabled {
+     -fx-opacity: 0.55;
+ }

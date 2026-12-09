@@ -1,0 +1,164 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+
+/* TOOLBAR */
+
+.toolbar {
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+}
+
+.toolbar-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.toolbar-button {
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+
+
+/* INPUT */
+
+.text-field {
+    -fx-background-radius: 12;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 14px;
+}
+
+
+/* KÜLDÉS GOMB */
+
+.send-button {
+    -fx-background-color: #2F80ED;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.send-button:hover {
+    -fx-background-color: #256BC1;
+}
+
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    -fx-min-height: 17px;
+    -fx-pref-height: 17px;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #d8d8d8;
+    -fx-background-radius: 8;
+}
+
+.progress-bar > .bar {
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+}
+
+/* SIDE BAR */
+
+.sidebar {
+    -fx-background-color: #f0f0f0;
+    -fx-padding: 10;
+}
+
+.history-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.history-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-alignment: center-left;
+    -fx-padding: 9 10 9 10;
+    -fx-cursor: hand;
+}
+
+.history-button:hover {
+    -fx-background-color: #dddddd;
+}
+
+/* TÖRLÉS GOMB */
+
+.history-button {
+    -fx-alignment: center-left;
+    -fx-text-overrun: ellipsis;
+}
+
+
+.delete-chat-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #999999;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 19px;
+    -fx-font-weight: normal;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.delete-chat-button:hover {
+    -fx-background-color: #fce8e8;
+    -fx-text-fill: #d9534f;
+}
+
+/* LEGÖRGETŐ GOMB */
+
+.scroll-bottom-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-font-size: 20px;
+    -fx-background-radius: 50%;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #00000033, 8, 0, 0, 2);
+}
+
+.scroll-bottom-button:hover {
+    -fx-background-color: #eeeeee;
+}
+
+/* OLDALSÁV GOMB */
+
+.toolbar-button:hover {
+    -fx-cursor: hand;
+}
+
+/* Oldalsáv menügombjai */
+
+.sidebar-action-button {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #202124;
+    -fx-background-radius: 10;
+    -fx-padding: 12 15 12 15;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+/* Egérrel rámutatás */
+
+.sidebar-action-button:hover {
+    -fx-background-color: #d1d5db;
+}
+
+/* Kikapcsolt Képgenerátor gomb */
+
+.sidebar-action-button:disabled {
+    -fx-opacity: 0.55;
+}

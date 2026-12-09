@@ -1,0 +1,13 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+untitled4,default,ImageGeneratorView,253,140,13,1,70,25,14,3,7,3
+untitled4,default,UsageCounter,2,213,1,19,0,66,1,19,0,10
+untitled4,default,GeminiApiErrors,0,42,0,12,0,13,0,10,0,2
+untitled4,default,ImageGeneratorService,5,98,0,18,2,22,1,12,1,3
+untitled4,default,ChatMessage,0,14,0,0,0,2,0,2,0,2
+untitled4,default,AppPaths,0,43,0,4,0,12,0,3,0,1
+untitled4,default,ConversationSaver,0,255,0,24,0,88,0,24,0,12
+untitled4,default,Launcher,6,0,0,0,3,0,2,0,2,0
+untitled4,default,ApiConfig,19,31,0,12,4,7,1,8,1,2
+untitled4,default,GeminiService,7,144,0,20,2,38,1,17,1,7
+untitled4,default,MarkdownRenderer,11,735,8,70,0,165,8,40,0,9
+untitled4,default,Main,575,1102,64,24,160,252,56,21,18,15
