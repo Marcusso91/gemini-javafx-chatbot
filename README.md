@@ -70,3 +70,8 @@ Surefire results are generated under `target/surefire-reports/`. Open `target/si
 - The daily counter tracks local chat send attempts and resets at local midnight. Gemini enforces its own project quotas.
 - Conversations are stored as plaintext under `GeminiChat/chats` in the Windows `APPDATA` directory or the user's home directory. A literal sender tag in a message can be misread by the legacy format.
 - The Markdown renderer supports a subset of Markdown. The native PNG save dialog and the full-screen image viewer have limited automated coverage.
+
+## Hungarian guides
+
+- [IntelliJ IDEA and Windows setup](docs/INTELLIJ-WINDOWS-HU.md)
+- [Learning Git, JUnit, Mockito and CI with this project](docs/GIT-JUNIT-HU.md)

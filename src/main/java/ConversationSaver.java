@@ -70,9 +70,8 @@ public class ConversationSaver {
 
     public List<Path> getSavedChats() {
 
-        try {
-
-            return Files.list(chatsDirectory)
+        try (var files = Files.list(chatsDirectory)) {
+            return files
                     .filter(path ->
                             path.toString().endsWith(".txt")
                     )
@@ -177,7 +176,7 @@ public class ConversationSaver {
 
                 String title =
                         message.text()
-                                .replace("\n", " ")
+                                .replace(System.lineSeparator(), " ")
                                 .trim();
 
                 if (title.length() > 28) {

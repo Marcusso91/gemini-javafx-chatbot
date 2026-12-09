@@ -81,6 +81,14 @@ class ConversationSaverTest {
     }
 
     @Test
+    void flattensWindowsLineBreaksBeforeApplyingTitleLengthLimit() throws Exception {
+        Path file = chats.resolve("multiline-title.txt");
+        Files.writeString(file, "[TE]\r\n" + "á".repeat(26) + "\r\nő");
+
+        assertEquals("á".repeat(26) + " ő", saver.getChatTitle(file));
+    }
+
+    @Test
     void emptyMissingAssistantOnlyAndMalformedUtf8FilesUseFallbackTitle() throws Exception {
         Path missing = chats.resolve("missing.txt");
         Path empty = Files.createFile(chats.resolve("empty.txt"));
