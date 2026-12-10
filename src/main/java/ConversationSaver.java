@@ -1,3 +1,7 @@
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.io.*;
 import java.nio.file.*;
 import java.time.LocalDateTime;
@@ -6,6 +10,10 @@ import java.util.*;
 
 public class ConversationSaver {
 
+    private static final String FORMAT_HEADER = "GeminiChat history v2\n";
+    private static final ObjectMapper HISTORY_MAPPER = new ObjectMapper()
+            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+    private static final TypeReference<List<ChatMessage>> HISTORY_TYPE = new TypeReference<>() {};
     private final Path chatsDirectory;
     private Path currentChatFile;
 
@@ -42,29 +50,26 @@ public class ConversationSaver {
                 chatsDirectory.resolve(fileName);
     }
 
-    public void saveMessage(String sender, String message) {
-
-        String content =
-                "[" + sender + "]"
-                        + System.lineSeparator()
-                        + message
-                        + System.lineSeparator()
-                        + System.lineSeparator();
-
+    public synchronized void saveMessage(String sender, String message) {
+        Path file = currentChatFile;
+        Path pending = null;
         try {
-
-            Files.writeString(
-                    currentChatFile,
-                    content,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
-            );
-
-        } catch (IOException e) {
-
-            System.out.println(
-                    "Nem sikerült elmenteni a beszélgetést."
-            );
+            List<ChatMessage> messages = Files.notExists(file) ? new ArrayList<>() : readConversation(file);
+            messages.add(new ChatMessage(sender, message));
+            pending = Files.createTempFile(chatsDirectory, "chat-", ".pending");
+            Files.writeString(pending, FORMAT_HEADER
+                    + HISTORY_MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(messages));
+            Files.move(pending, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException failure) {
+            System.out.println("Nem sikerült elmenteni a beszélgetést.");
+        } finally {
+            if (pending != null) {
+                try {
+                    Files.deleteIfExists(pending);
+                } catch (IOException failure) {
+                    System.out.println("Nem sikerült eltávolítani az átmeneti mentést.");
+                }
+            }
         }
     }
 
@@ -96,72 +101,77 @@ public class ConversationSaver {
         currentChatFile = file;
     }
     public List<ChatMessage> loadConversation(Path file) {
-
-        List<ChatMessage> messages =
-                new ArrayList<>();
-
         try {
+            return readConversation(file);
+        } catch (IOException failure) {
+            System.out.println("Nem sikerült betölteni a beszélgetést.");
+            return List.of();
+        }
+    }
 
-            List<String> lines =
-                    Files.readAllLines(file);
+    private List<ChatMessage> readConversation(Path file) throws IOException {
+        String contents = Files.readString(file);
+        if (contents.startsWith(FORMAT_HEADER)) {
+            List<ChatMessage> saved = HISTORY_MAPPER.readValue(
+                    contents.substring(FORMAT_HEADER.length()), HISTORY_TYPE);
+            if (saved == null || saved.stream().anyMatch(message ->
+                    message == null || message.sender() == null || message.text() == null)) {
+                throw new IOException("Invalid conversation records");
+            }
+            return saved;
+        }
+        List<String> lines = contents.lines().toList();
+        List<ChatMessage> messages = new ArrayList<>();
 
-            String sender = null;
+        String sender = null;
 
-            StringBuilder text =
-                    new StringBuilder();
+        StringBuilder text =
+                new StringBuilder();
 
-            for (String line : lines) {
+        for (String line : lines) {
 
-                if (line.equals("[TE]")
-                        || line.equals("[GEMINI]")) {
+            if (line.equals("[TE]")
+                    || line.equals("[GEMINI]")) {
 
-                    if (sender != null) {
+                if (sender != null) {
 
-                        messages.add(
-                                new ChatMessage(
-                                        sender,
-                                        text.toString().trim()
-                                )
-                        );
-                    }
-
-                    if (line.equals("[TE]")) {
-                        sender = "TE";
-                    } else {
-                        sender = "GEMINI";
-                    }
-
-                    text.setLength(0);
-
-                } else {
-
-                    if (text.length() > 0) {
-                        text.append(
-                                System.lineSeparator()
-                        );
-                    }
-
-                    text.append(line);
+                    messages.add(
+                            new ChatMessage(
+                                    sender,
+                                    text.toString().trim()
+                            )
+                    );
                 }
+
+                if (line.equals("[TE]")) {
+                    sender = "TE";
+                } else {
+                    sender = "GEMINI";
+                }
+
+                text.setLength(0);
+
+            } else {
+
+                if (text.length() > 0) {
+                    text.append(
+                            System.lineSeparator()
+                    );
+                }
+
+                text.append(line);
             }
-
-            if (sender != null) {
-
-                messages.add(
-                        new ChatMessage(
-                                sender,
-                                text.toString().trim()
-                        )
-                );
-            }
-
-        } catch (IOException e) {
-
-            System.out.println(
-                    "Nem sikerült betölteni a beszélgetést."
-            );
         }
 
+        if (sender != null) {
+
+            messages.add(
+                    new ChatMessage(
+                            sender,
+                            text.toString().trim()
+                    )
+            );
+        }
         return messages;
     }
 
@@ -176,7 +186,7 @@ public class ConversationSaver {
 
                 String title =
                         message.text()
-                                .replace(System.lineSeparator(), " ")
+                                .replaceAll("\\R", " ")
                                 .trim();
 
                 if (title.length() > 28) {

@@ -1,6 +1,6 @@
 # Gemini JavaFX Chatbot
 
-[![Maven CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml/badge.svg?branch=portfolio-showcase)](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml?query=branch%3Aportfolio-showcase)
+[![Maven CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml/badge.svg?branch=release%2Fv1.0.0-rc)](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml?query=branch%3Arelease%2Fv1.0.0-rc)
 
 A Java 17 desktop application for chatting with Google Gemini, continuing saved conversations, and generating images. The JavaFX interface displays streamed chat responses with Markdown formatting and supports light and dark themes.
 
@@ -36,7 +36,7 @@ The recording uses the running JavaFX application with its original Hungarian in
 
 ## Technology and architecture
 
-The project uses Java 17, JavaFX 17.0.2, Google GenAI Java SDK 2.8.0 and Maven. JUnit 5, Mockito and TestFX exercise the application through Maven Surefire. JaCoCo records coverage.
+The project uses Java 17, JavaFX 17.0.21, Google GenAI Java SDK 2.8.0 and Maven. JUnit 5, Mockito and TestFX exercise the application through Maven Surefire. JaCoCo records coverage.
 
 | Area | Main classes |
 | --- | --- |
@@ -75,7 +75,7 @@ mvn clean test
 
 The test suite mocks Gemini API requests. One integration test drives the real SDK's chat and streaming logic with an in-memory server-sent event response. TestFX runs JavaFX checks headlessly on Linux via Monocle. File-based tests use temporary directories.
 
-The verified Linux and Windows Server 2025 matrix each completed **106 tests with 0 failures, 0 errors and 0 skipped** on Java 17. TestFX exercised the JavaFX UI and the tests used mocked Gemini requests. Live API access and the native PNG save dialog are covered by the manual smoke-test guide. [Verified Windows and Linux CI run](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/runs/48390915919)
+The portfolio baseline completed 106 tests on both Linux and Windows Server 2025. The release candidate adds regression coverage for streaming failure and conversation storage. TestFX exercised the JavaFX UI and the tests used mocked Gemini requests. Live API access and the native PNG save dialog are covered by the manual smoke-test guide. [Verified Windows and Linux CI run](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/runs/48390915919)
 
 | JaCoCo scope | Line coverage | Branch coverage |
 | --- | ---: | ---: |
@@ -96,10 +96,14 @@ Surefire results are generated under `target/surefire-reports/`. Open `target/si
 ## Known limitations
 
 - The daily counter tracks local chat send attempts and resets at local midnight. Gemini enforces its own project quotas.
-- Conversations are stored as plaintext under `GeminiChat/chats` in the Windows `APPDATA` directory or the user's home directory. A literal sender tag in a message can be misread by the legacy format.
+- Conversations are stored as unencrypted UTF-8 files under `GeminiChat/chats` in Windows `APPDATA` or the user's home directory. The app reads legacy conversations and upgrades them when you continue them. Keep a backup before using an older release with the same history directory.
 - The Markdown renderer supports a subset of Markdown. The native PNG save dialog and the full-screen image viewer have limited automated coverage.
 
 ## Hungarian guides
 
 - [IntelliJ IDEA and Windows setup](docs/INTELLIJ-WINDOWS-HU.md)
 - [Learning Git, JUnit, Mockito and CI with this project](docs/GIT-JUNIT-HU.md)
+
+## Release candidate
+
+- [v1.0.0 release notes draft](docs/v1.0.0-release-notes.md)

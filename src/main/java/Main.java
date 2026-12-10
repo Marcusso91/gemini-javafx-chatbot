@@ -454,80 +454,82 @@ public class Main extends Application {
             StringBuilder fullResponse =
                     new StringBuilder();
 
-            geminiService.sendMessageStream(
-                    message,
-                    chunk -> {
+            try {
+                boolean completed = geminiService.sendMessageStream(
+                        message,
+                        chunk -> {
 
-                        // A beérkező szövegrészt csak egyszer adjuk hozzá!
-                        fullResponse.append(chunk);
+                            // A beérkező szövegrészt csak egyszer adjuk hozzá!
+                            fullResponse.append(chunk);
 
-                        // Pillanatnyi teljes válasz
-                        String currentResponse = fullResponse.toString();
+                            // Pillanatnyi teljes válasz
+                            String currentResponse = fullResponse.toString();
 
-                        Platform.runLater(() -> {
-                            // Első szövegrész érkezett
-                            if (geminiBubble[0] == null) {
+                            Platform.runLater(() -> {
+                                // Első szövegrész érkezett
+                                if (geminiBubble[0] == null) {
 
-                                messagesBox.getChildren().remove(thinkingLabel);
+                                    messagesBox.getChildren().remove(thinkingLabel);
 
-                                geminiBubble[0] = addBubbleMessage("", false);
-                                HBox copyRow = (HBox) geminiBubble[0]
-                                        .getProperties().get("copyRow");
+                                    geminiBubble[0] = addBubbleMessage("", false);
+                                    HBox copyRow = (HBox) geminiBubble[0]
+                                            .getProperties().get("copyRow");
 
-                                copyRow.setVisible(false);
-                                copyRow.setManaged(false);
-                            }
+                                    copyRow.setVisible(false);
+                                    copyRow.setManaged(false);
+                                }
 
-                            // Markdown formázás már streaming közben
-                            Label bubble = geminiBubble[0];
+                                // Markdown formázás már streaming közben
+                                Label bubble = geminiBubble[0];
 
-// Eltároljuk az eredeti Markdown-szöveget
-                            bubble.setUserData(currentResponse);
+    // Eltároljuk az eredeti Markdown-szöveget
+                                bubble.setUserData(currentResponse);
 
-                            bubble.setText("");
+                                bubble.setText("");
 
-                            bubble.setGraphic(
-                                    MarkdownRenderer.render(currentResponse, darkMode)
-                            );
+                                bubble.setGraphic(
+                                        MarkdownRenderer.render(currentResponse, darkMode)
+                                );
 
-                            bubble.setContentDisplay(
-                                    ContentDisplay.GRAPHIC_ONLY
-                            );
+                                bubble.setContentDisplay(
+                                        ContentDisplay.GRAPHIC_ONLY
+                                );
 
-                            scrollToBottom();
-                        });
-                    }
-            );
-
-            conversationSaver.saveMessage(
-                    "GEMINI",
-                    fullResponse.toString()
-            );
-
-            Platform.runLater(() -> {
-
-                // Biztonságból, ha nem érkezett chunk
-                messagesBox
-                        .getChildren()
-                        .remove(thinkingLabel);
-
-                sendButton.setDisable(false);
-                inputField.setDisable(false);
-                newChatButton.setDisable(false);
-                if (geminiBubble[0] != null) {
-
-                    HBox copyRow = (HBox) geminiBubble[0]
-                            .getProperties().get("copyRow");
-
-                    copyRow.setManaged(true);
-                    copyRow.setVisible(true);
+                                scrollToBottom();
+                            });
+                        }
+                );
+                if (completed && !fullResponse.toString().isBlank()) {
+                    conversationSaver.saveMessage("GEMINI", fullResponse.toString());
                 }
+            } catch (RuntimeException failure) {
+                Platform.runLater(() -> addMessage("⚠ " + GeminiApiErrors.message(failure)));
+            } finally {
+                Platform.runLater(() -> {
 
-                inputField.requestFocus();
+                    // Biztonságból, ha nem érkezett chunk
+                    messagesBox
+                            .getChildren()
+                            .remove(thinkingLabel);
+
+                    sendButton.setDisable(false);
+                    inputField.setDisable(false);
+                    newChatButton.setDisable(false);
+                    if (geminiBubble[0] != null) {
+
+                        HBox copyRow = (HBox) geminiBubble[0]
+                                .getProperties().get("copyRow");
+
+                        copyRow.setManaged(true);
+                        copyRow.setVisible(true);
+                    }
+
+                    inputField.requestFocus();
 
 
-                scrollToBottom();
-            });
+                    scrollToBottom();
+                });
+            }
         });
 
 

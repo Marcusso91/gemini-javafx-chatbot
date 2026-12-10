@@ -13,14 +13,14 @@ A projekt Java 17-et használ. Éles kipróbáláshoz GitHub-hozzáférés és e
 
 3. Válassz helyi célmappát, például `C:\Dev\gemini-javafx-chatbot`. Kattints a **Clone** gombra. A privát repóhoz azzal a GitHub-fiókkal jelentkezz be, amelyik hozzáfér. Ha az IDE kéri, nyisd meg a böngészős GitHub-hitelesítést. Az IDE GitHub-fiókjait a **Settings ▸ Version Control ▸ GitHub** alatt kezelheted.
 4. Nyisd meg a projektet, és fogadd el a Maven-importálást. Ha a Maven panel nem jelenik meg, kattints jobb gombbal a `pom.xml` fájlra és válaszd az **Add as Maven Project** lehetőséget.
-5. A most ellenőrzött Windows-változathoz nyisd meg az alsó **Terminal** panelt, és válts a külön ágra.
+5. A v1.0.0 kiadási jelölt kipróbálásához nyisd meg az alsó **Terminal** panelt, és válts a külön ágra.
 
    ```powershell
    git fetch origin
-   git switch --track origin/windows-verification
+   git switch --track origin/release/v1.0.0-rc
    ```
 
-   Ha ez a helyi ág már létezik, használd a `git switch windows-verification` parancsot.
+   Ha ez a helyi ág már létezik, használd a `git switch release/v1.0.0-rc` parancsot.
 
 Ha az IDE nem találja a Gitet, a **Settings ▸ Version Control ▸ Git** alatt válaszd ki a Git for Windows által telepített `git.exe` fájlt. [Az IntelliJ klónozási útmutatója](https://www.jetbrains.com/help/idea/set-up-a-git-repository.html)
 
@@ -35,7 +35,7 @@ Ha az IDE nem találja a Gitet, a **Settings ▸ Version Control ▸ Git** alatt
 
 ## 3. Gemini-kulcs a Windows felhasználói környezetében
 
-1. Nyisd meg a Google AI Studio **API Keys** oldalát, készíts vagy válassz hozzáféréssel rendelkező kulcsot, és tartsd meg a saját gépeden. [Google AI Studio API-kulcsok](https://aistudio.google.com/apikey)
+1. Nyisd meg a Google AI Studio **API Keys** oldalát, készíts vagy válassz hozzáféréssel rendelkező authorization key típusú kulcsot, és tartsd meg a saját gépeden. [Google AI Studio API-kulcsok](https://aistudio.google.com/apikey)
 2. A Windows Start menüjében keresd a **Fiók környezeti változóinak szerkesztése** lehetőséget. Angol Windowson a neve **Edit environment variables for your account**.
 3. A **Felhasználói változók** résznél kattints az **Új** gombra. Névnek add meg a `GOOGLE_API_KEY` értéket. A változó értéke mezőbe másold a saját kulcsodat közvetlenül a gépeden.
 4. Mentsd a beállítást, zárd be az IntelliJ IDEA összes ablakát, majd indítsd újra. Az új folyamatok öröklik az új környezeti változót. A projekt a `GEMINI_API_KEY` nevet is elfogadja. Ha mindkettőnek van értéke, a `GOOGLE_API_KEY` élvez elsőbbséget.
@@ -71,7 +71,11 @@ Az opcionális `GEMINI_CHAT_MODEL` környezeti változóval kiválaszthatod a `g
 
 [IntelliJ JUnit-futtatás](https://www.jetbrains.com/help/idea/performing-tests.html)
 
-## 6. Rövid éles próba
+## 6. Mentések és kézi ellenőrzés
+
+Az alkalmazás a régi beszélgetéseket is megnyitja, folytatáskor pedig az új formátumba írja át őket. Visszaváltás előtt mentsd el külön a `%APPDATA%\GeminiChat\chats` mappát, mert a régebbi verzió az új mentési formátumot nem olvassa. A helyi mentések titkosítás nélkül tárolódnak.
+
+## 7. Rövid éles próba
 
 Az alábbi lépéseket a saját Windows gépeden végezd. Az éles kérés a Google-projekted kvótáját használja. A projekt aktuális díjszabása és korlátai az AI Studióban láthatók. [Gemini API használati korlátok](https://aistudio.google.com/docs/rate-limits)
 
