@@ -10,8 +10,17 @@ permissions:
 
 jobs:
   test:
-    name: Java 17 and Maven tests
-    runs-on: ubuntu-latest
+    name: Java 17 tests (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ubuntu-latest
+          - platform: windows
+            runner: windows-latest
 
     steps:
       - name: Check out the repository
@@ -27,13 +36,15 @@ jobs:
           cache: maven
 
       - name: Run tests and generate coverage
-        run: mvn clean test
+        run: |
+          mvn -version
+          mvn clean test
 
       - name: Upload Surefire test results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: surefire-test-results
+          name: surefire-test-results-${{ matrix.platform }}
           path: target/surefire-reports/
           if-no-files-found: warn
 
@@ -41,6 +52,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: jacoco-coverage
+          name: jacoco-coverage-${{ matrix.platform }}
           path: target/site/jacoco/
           if-no-files-found: warn

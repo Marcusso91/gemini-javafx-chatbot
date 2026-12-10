@@ -19,6 +19,7 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(ApplicationExtension.class)
 class MainStreamingUiTest {
+    private ConversationSaver conversationSaver;
     private final CountDownLatch finishStream = new CountDownLatch(1);
     private final CountDownLatch firstChunkQueued = new CountDownLatch(1);
 
@@ -38,9 +39,19 @@ class MainStreamingUiTest {
                          if (finishStream.await(10, TimeUnit.SECONDS)) {
                              addChunk.accept(" rész");
                          }
-                         return null;
+                         return true;
                      }).when(service).sendMessageStream(eq("Tesztkérdés"), any()))) {
             new Main().start(stage);
+            conversationSaver = conversations.constructed().get(0);
+            GeminiService service = gemini.constructed().get(0);
+            doAnswer(call -> {
+                Consumer<String> callback = call.getArgument(1);
+                callback.accept("Részleges");
+                callback.accept("\n⚠ Kapcsolati hiba");
+                return false;
+            }).when(service).sendMessageStream(eq("Megszakítás"), any());
+            doThrow(new IllegalStateException("private transport detail"))
+                    .when(service).sendMessageStream(eq("Váratlan"), any());
         }
     }
 
@@ -74,4 +85,22 @@ class MainStreamingUiTest {
                 .tryQuery().isPresent());
         assertTrue(robot.lookup("Másolás").queryButton().getParent().isVisible());
     }
+    @Test
+    void interruptedAndUnexpectedFailuresDoNotSaveModelTextOrDisableTheNextSend(FxRobot robot) throws Exception {
+        TextField input = robot.lookup(".text-field").queryAs(TextField.class);
+        Button send = robot.lookup(".send-button").queryButton();
+        for (String prompt : new String[]{"Megszakítás", "Váratlan"}) {
+            robot.interact(() -> {
+                input.setText(prompt);
+                send.fire();
+            });
+            WaitForAsyncUtils.waitFor(5, TimeUnit.SECONDS, () -> WaitForAsyncUtils.asyncFx(
+                    () -> !send.isDisabled() && !input.isDisabled()).get());
+            verify(conversationSaver).saveMessage("TE", prompt);
+        }
+        verify(conversationSaver, never()).saveMessage(eq("GEMINI"), anyString());
+        assertTrue(robot.lookup("⚠ A Gemini kérés sikertelen. Ellenőrizd a kapcsolatot, vagy próbáld újra.")
+                .tryQuery().isPresent());
+    }
+
 }

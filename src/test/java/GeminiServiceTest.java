@@ -165,6 +165,26 @@ class GeminiServiceTest {
     }
 
     @Test
+    void failedRecoveryRetainsPreviousHistoryForTheNextRequest() {
+        var previous = ImmutableList.of(content("user", "régi kérdés"), content("model", "régi válasz"));
+        Chat recoveredChat = mock(Chat.class);
+        GenerateContentResponse retryReply = response("Sikerült");
+        when(chat.getHistory(true)).thenReturn(previous);
+        when(chat.sendMessageStream("kérdés")).thenThrow(new ApiException(503, "UNAVAILABLE", SENSITIVE_DETAIL));
+        when(chats.create(DEFAULT_MODEL, null, previous))
+                .thenThrow(new IllegalStateException(SENSITIVE_DETAIL))
+                .thenReturn(recoveredChat);
+        when(recoveredChat.sendMessage("újrapróbálás")).thenReturn(retryReply);
+        List<String> chunks = new ArrayList<>();
+
+        assertFalse(service.sendMessageStream("kérdés", chunks::add));
+        assertEquals(1, chunks.size());
+        assertFalse(chunks.get(0).contains(SENSITIVE_DETAIL));
+        assertEquals("Sikerült", service.sendMessage("újrapróbálás"));
+        verify(chats, times(2)).create(DEFAULT_MODEL, null, previous);
+    }
+
+    @Test
     void reconstructedChatUsesCorrectRolesAndReceivesBothSyncAndStreamingCalls() {
         Chat existingChat = mock(Chat.class);
         when(chats.create(eq(DEFAULT_MODEL), isNull(), anyList())).thenReturn(existingChat);

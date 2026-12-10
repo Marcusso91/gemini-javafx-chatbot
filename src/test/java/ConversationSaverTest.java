@@ -53,6 +53,29 @@ class ConversationSaverTest {
     }
 
     @Test
+    void preservesLiteralRoleMarkersAndWhitespaceAfterReopening() {
+        var file = saver.getCurrentChatFile();
+        String markdown = "  line\r\n[TE]\r\n\r\n[GEMINI]\r\n  ";
+        saver.saveMessage("TE", "árvíz");
+        saver.saveMessage("GEMINI", markdown);
+
+        var reopened = new ConversationSaver(chats);
+        reopened.selectConversation(file);
+        assertEquals(List.of(new ChatMessage("TE", "árvíz"), new ChatMessage("GEMINI", markdown)),
+                reopened.loadConversation(file));
+    }
+
+    @Test
+    void appendingDoesNotReplaceMalformedVersionedHistory() throws Exception {
+        String damaged = "GeminiChat history v2\n[";
+        Path file = Files.writeString(chats.resolve("damaged.txt"), damaged);
+        saver.selectConversation(file);
+        saver.saveMessage("TE", "új üzenet");
+
+        assertEquals(damaged, Files.readString(file));
+    }
+
+    @Test
     void listsTxtChatsNewestFirstAndFiltersOtherExtensions() throws Exception {
         Path first = Files.writeString(chats.resolve("older.txt"), "");
         Path second = Files.writeString(chats.resolve("newer.txt"), "");
@@ -78,6 +101,14 @@ class ConversationSaverTest {
 
         Files.writeString(file, "[TE]\n" + "á".repeat(29));
         assertEquals("á".repeat(28) + "...", saver.getChatTitle(file));
+    }
+
+    @Test
+    void flattensWindowsLineBreaksBeforeApplyingTitleLengthLimit() throws Exception {
+        Path file = chats.resolve("multiline-title.txt");
+        Files.writeString(file, "[TE]\r\n" + "á".repeat(26) + "\r\nő");
+
+        assertEquals("á".repeat(26) + " ő", saver.getChatTitle(file));
     }
 
     @Test
