@@ -1,6 +1,7 @@
 # Gemini JavaFX Chatbot
 
-[![Maven CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml/badge.svg?branch=release%2Fv1.0.0-rc)](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml?query=branch%3Arelease%2Fv1.0.0-rc)
+[![Maven CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml/badge.svg?branch=main)](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml?query=branch%3Amain)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 A Java 17 desktop application for chatting with Google Gemini, continuing saved conversations, and generating images. The JavaFX interface displays streamed chat responses with Markdown formatting and supports light and dark themes.
 
@@ -75,13 +76,12 @@ mvn clean test
 
 The test suite mocks Gemini API requests. One integration test drives the real SDK's chat and streaming logic with an in-memory server-sent event response. TestFX runs JavaFX checks headlessly on Linux via Monocle. File-based tests use temporary directories.
 
-The portfolio baseline completed 106 tests on both Linux and Windows Server 2025. The release candidate adds regression coverage for streaming failure and conversation storage. TestFX exercised the JavaFX UI and the tests used mocked Gemini requests. Live API access and the native PNG save dialog are covered by the manual smoke-test guide. [Verified Windows and Linux CI run](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/runs/48390915919)
+The release suite contains 110 tests, including four regression tests for stream recovery and conversation storage. The release candidate passed all 110 on Linux and Windows using mocked Gemini requests. Live Gemini API communication and native Windows PNG saving have not been manually verified. The screenshots below record the earlier 106-test baseline. [Linux and Windows CI](https://github.com/Marcusso91/gemini-javafx-chatbot/actions/workflows/maven.yml)
 
-| JaCoCo scope | Line coverage | Branch coverage |
+| JaCoCo scope (local v1.0.0 RC run) | Line coverage | Branch coverage |
 | --- | ---: | ---: |
-| Seven application classes in the original test scope | 99.0% | 94.5% |
-| Original scope plus API configuration and error handling | 98.1% | 95.2% |
-| All 12 production classes | 74.1% | 70.3% |
+| Seven application classes in the original test scope | 98.4% | 92.3% |
+| All 12 production classes | 75.3% | 70.8% |
 
 Surefire results are generated under `target/surefire-reports/`. Open `target/site/jacoco/index.html` for line-level coverage. GitHub Actions runs the same test command on pushes and pull requests, then uploads both output directories as workflow artifacts. The CI job uses no Gemini credentials.
 
@@ -104,6 +104,10 @@ Surefire results are generated under `target/surefire-reports/`. Open `target/si
 - [IntelliJ IDEA and Windows setup](docs/INTELLIJ-WINDOWS-HU.md)
 - [Learning Git, JUnit, Mockito and CI with this project](docs/GIT-JUNIT-HU.md)
 
-## Release candidate
+## Release and license
 
-- [v1.0.0 release notes draft](docs/v1.0.0-release-notes.md)
+- [v1.0.0 release notes](docs/v1.0.0-release-notes.md)
+- [Apache License 2.0](LICENSE)
+- [Third-party notices and demonstration media provenance](THIRD-PARTY-NOTICES.md)
+
+The GitHub release provides source archives. Maven downloads dependencies during the build.

@@ -1,8 +1,8 @@
 # Gemini JavaFX Chatbot indítása Windows alatt
 
-A projekt Java 17-et használ. Éles kipróbáláshoz GitHub-hozzáférés és egy saját Gemini API-kulcs kell. A JUnit-tesztek a kulcs beállítása előtt is futtathatók.
+A projekt Java 17-et használ. Éles kipróbáláshoz saját Gemini API-kulcs kell. A JUnit-tesztek a kulcs beállítása előtt is futtathatók.
 
-## 1. A privát projekt klónozása
+## 1. A projekt klónozása
 
 1. Nyisd meg az IntelliJ IDEA-t. A kezdőképernyőn válaszd a **Clone Repository** gombot. Megnyitott projektből a **File ▸ New ▸ Project from Version Control** menüpontot keresd.
 2. Válaszd a **Repository URL** lehetőséget, majd illeszd be a repó címét.
@@ -11,16 +11,14 @@ A projekt Java 17-et használ. Éles kipróbáláshoz GitHub-hozzáférés és e
    https://github.com/Marcusso91/gemini-javafx-chatbot.git
    ```
 
-3. Válassz helyi célmappát, például `C:\Dev\gemini-javafx-chatbot`. Kattints a **Clone** gombra. A privát repóhoz azzal a GitHub-fiókkal jelentkezz be, amelyik hozzáfér. Ha az IDE kéri, nyisd meg a böngészős GitHub-hitelesítést. Az IDE GitHub-fiókjait a **Settings ▸ Version Control ▸ GitHub** alatt kezelheted.
+3. Válassz helyi célmappát, például `C:\Dev\gemini-javafx-chatbot`. Kattints a **Clone** gombra.
 4. Nyisd meg a projektet, és fogadd el a Maven-importálást. Ha a Maven panel nem jelenik meg, kattints jobb gombbal a `pom.xml` fájlra és válaszd az **Add as Maven Project** lehetőséget.
-5. A v1.0.0 kiadási jelölt kipróbálásához nyisd meg az alsó **Terminal** panelt, és válts a külön ágra.
+5. A v1.0.0 forrásának kipróbálásához nyisd meg a **Terminal** panelt, töltsd le a tageket és válts a kiadási tagre.
 
    ```powershell
-   git fetch origin
-   git switch --track origin/release/v1.0.0-rc
+   git fetch --tags
+   git switch --detach v1.0.0
    ```
-
-   Ha ez a helyi ág már létezik, használd a `git switch release/v1.0.0-rc` parancsot.
 
 Ha az IDE nem találja a Gitet, a **Settings ▸ Version Control ▸ Git** alatt válaszd ki a Git for Windows által telepített `git.exe` fájlt. [Az IntelliJ klónozási útmutatója](https://www.jetbrains.com/help/idea/set-up-a-git-repository.html)
 
